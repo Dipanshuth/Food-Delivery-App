@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #045c43;
+  --color-primary-dark: #034532;
+  --color-primary-light: #0a7d5b;
+  --color-secondary: #fca311;
+  --color-background: #f8fdfa;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-gray-900 antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Custom styles for animations or specific overrides can go here */
