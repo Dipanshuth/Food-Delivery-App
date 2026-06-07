@@ -1,27 +1,18 @@
-import React, { useState, useEffect } from 'react';
+/* eslint-disable react-hooks/set-state-in-effect */
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Link, useLocation } from 'react-router-dom';
 import { Search, Star, MapPin } from 'lucide-react';
 import api from '../api/axios';
 
 export default function Restaurants() {
+  const location = useLocation();
+  const initialQuery = new URLSearchParams(location.search).get('q') || '';
+
   const [restaurants, setRestaurants] = useState([]);
   const [foodResults, setFoodResults] = useState([]);
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(initialQuery);
   const [loading, setLoading] = useState(true);
-
-  const location = useLocation();
-
-  useEffect(() => {
-    const params = new URLSearchParams(location.search);
-    const q = params.get('q');
-    if (q) {
-      setSearchQuery(q);
-      performSearch(q);
-    } else {
-      fetchRestaurants();
-    }
-  }, [location]);
 
   const fetchRestaurants = async () => {
     setLoading(true);
@@ -48,6 +39,19 @@ export default function Restaurants() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    const q = new URLSearchParams(location.search).get('q');
+    if (q) {
+      performSearch(q);
+      if (searchQuery !== q) {
+        setSearchQuery(q);
+      }
+    } else {
+      fetchRestaurants();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.search]);
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -93,7 +97,7 @@ export default function Restaurants() {
             <div className="mb-12">
               <h2 className="text-2xl font-bold mb-6">Food Search Results for "{searchQuery}"</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {foodResults.map((item, idx) => (
+                {foodResults.map((item) => (
                   <motion.div 
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}

@@ -27,7 +27,7 @@
 		<url/>
 	</scm>
 	<properties>
-		<java.version>25</java.version>
+		<java.version>17</java.version>
 	</properties>
 	<dependencies>
 		<dependency>
@@ -105,7 +105,7 @@
 							<version>1.18.30</version>
 						</path>
 					</annotationProcessorPaths>
-					<release>25</release>
+					<release>17</release>
 				</configuration>
 			</plugin>
 			<plugin>

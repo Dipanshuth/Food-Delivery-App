@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Wallet, Award, Package, Clock } from 'lucide-react';
 import useStore from '../store/useStore';

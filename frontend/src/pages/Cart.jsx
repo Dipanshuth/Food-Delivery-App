@@ -1,6 +1,5 @@
-import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Trash2, Plus, Minus, Info } from 'lucide-react';
+import { Plus, Minus, Info } from 'lucide-react';
 import useStore from '../store/useStore';
 
 export default function Cart() {

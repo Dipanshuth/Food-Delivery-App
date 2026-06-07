@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import useStore from '../store/useStore';
 import api from '../api/axios';
@@ -11,8 +11,6 @@ export default function Checkout() {
   const [couponCode, setCouponCode] = useState('');
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
-  const [orderData, setOrderData] = useState(null);
-
   if (!user) {
     return (
       <div className="text-center py-20">
@@ -35,9 +33,7 @@ export default function Checkout() {
   const handlePlaceOrder = async () => {
     setLoading(true);
     try {
-      // Assuming all items in cart belong to the same restaurant for simplicity
-      const restaurantId = cart[0].item.restaurantId || cart[0].item.restaurant?.id || "r1"; // Adjust based on your backend response
-      
+
       const payload = {
         restaurantId: cart[0].item.restaurant?.id || 'TODO', // Needs actual restaurant ID from item
         items: cart.map(c => ({
@@ -58,12 +54,12 @@ export default function Checkout() {
       // Wait, in our getRestaurantMenu API, the items might not have restaurant nested.
       // We will need to ensure the user only adds items from one restaurant at a time.
       
-      const response = await api.post('/orders', {
+      await api.post('/orders', {
           ...payload,
           restaurantId: 'TODO_OVERRIDE_IN_BACKEND' // To fix, the API needs the ID, we'll try to find it
       });
 
-      setOrderData(response.data);
+
       setSuccess(true);
       clearCart();
     } catch (error) {
